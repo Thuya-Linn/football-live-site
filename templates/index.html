@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Live</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <h1>Football Live</h1>
+    <p>Live football schedule and streaming</p>
+</header>
+
+<main>
+    <div id="status">Loading matches...</div>
+    <div id="matches"></div>
+</main>
+
+<div id="playerModal" class="modal hidden">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closePlayer()">Close</button>
+        <iframe id="playerFrame" allowfullscreen></iframe>
+    </div>
+</div>
+
+<script>
+async function loadMatches() {
+    const status = document.getElementById("status");
+    const matchesDiv = document.getElementById("matches");
+
+    try {
+        const response = await fetch("/api/matches");
+        const data = await response.json();
+
+        if (!data.success) {
+            status.innerText = data.message || "Failed to load matches";
+            return;
+        }
+
+        status.innerText = "Loaded " + data.matches.length + " matches";
+
+        matchesDiv.innerHTML = data.matches.map(match => {
+            const live = match.live && match.live.length > 0 ? match.live[0] : null;
+
+            return `
+                <div class="match-card">
+                    <div class="teams">
+                        <div class="team">
+                            <img src="${match.home_logo}" alt="${match.home_name}">
+                            <h3>${match.home_name}</h3>
+                        </div>
+
+                        <div class="vs">VS</div>
+
+                        <div class="team">
+                            <img src="${match.away_logo}" alt="${match.away_name}">
+                            <h3>${match.away_name}</h3>
+                        </div>
+                    </div>
+
+                    <div class="info">
+                        <div>League: ${match.league_name}</div>
+                        <div>Match Time: ${match.match_time}</div>
+                        <div>Format: ${live ? live.vformat : "No stream"}</div>
+                    </div>
+
+                    ${
+                        live
+                        ? `<button onclick="openPlayer('${live.url}')">Watch Live</button>`
+                        : `<button disabled>No Stream Available</button>`
+                    }
+                </div>
+            `;
+        }).join("");
+
+    } catch (error) {
+        status.innerText = "Error loading matches";
+        console.error(error);
+    }
+}
+
+function openPlayer(url) {
+    document.getElementById("playerFrame").src = url;
+    document.getElementById("playerModal").classList.remove("hidden");
+}
+
+function closePlayer() {
+    document.getElementById("playerFrame").src = "";
+    document.getElementById("playerModal").classList.add("hidden");
+}
+
+loadMatches();
+setInterval(loadMatches, 60000);
+</script>
+
+</body>
+</html>

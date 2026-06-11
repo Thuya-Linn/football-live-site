@@ -1,0 +1,121 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    color: #222;
+}
+
+header {
+    background: #111827;
+    color: white;
+    text-align: center;
+    padding: 24px;
+}
+
+main {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+#status {
+    font-weight: bold;
+    margin-bottom: 16px;
+}
+
+.match-card {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.teams {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.team {
+    width: 40%;
+    text-align: center;
+}
+
+.team img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+}
+
+.team h3 {
+    font-size: 16px;
+}
+
+.vs {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.info {
+    margin-top: 12px;
+    color: #555;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #16a34a;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #15803d;
+}
+
+button:disabled {
+    background: #999;
+    cursor: not-allowed;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.78);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.hidden {
+    display: none;
+}
+
+.modal-content {
+    width: 95%;
+    max-width: 1000px;
+    background: #000;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.close-btn {
+    background: #dc2626;
+    margin-bottom: 10px;
+}
+
+iframe {
+    width: 100%;
+    height: 70vh;
+    border: none;
+    background: #000;
+}
